@@ -13,9 +13,24 @@ from rank_bm25 import BM25Okapi
 _TOKEN = re.compile(r"[a-z0-9]+(?:[-_.][a-z0-9]+)*")
 _PART = re.compile(r"[a-z0-9]+")
 
+# Common English function words. Without this list BM25 "matches" documents that share
+# only words like "my" or "the" with the query, and Reciprocal Rank Fusion rewards
+# rank rather than score, so that noise pushes good vector hits down. Includes the
+# fragments left by contractions ("doesn't" -> "doesn", "t").
+_STOPWORD_TEXT = """
+    a about after all also am an and any are as at be been before being but by can
+    could did do does doing don doesn didn for from had has have having he her here
+    hers him his how i if in into is isn it its itself just ll me more most my no
+    nor not now of off on once only or other our ours out over own re s same she
+    should so some such t than that the their theirs them then there these they this
+    those through to too under until up ve very was we were what when where which
+    while who whom why will with won would you your yours
+"""
+ENGLISH_STOPWORDS = frozenset(_STOPWORD_TEXT.split())
 
-def tokenize(text: str) -> list[str]:
-    """Lowercase, split into words, and keep compound identifiers plus their parts.
+
+def tokenize(text: str, stopwords: frozenset[str] = ENGLISH_STOPWORDS) -> list[str]:
+    """Lowercase, split into words, drop stopwords, keep identifiers plus their parts.
 
     >>> tokenize("Error E_CONN_REFUSED.")
     ['error', 'e_conn_refused', 'e', 'conn', 'refused']
@@ -25,10 +40,13 @@ def tokenize(text: str) -> list[str]:
     """
     tokens: list[str] = []
     for word in _TOKEN.findall(text.lower()):
-        tokens.append(word)
         parts = _PART.findall(word)
-        if len(parts) > 1:
-            tokens.extend(parts)
+        if len(parts) == 1:
+            if word not in stopwords:
+                tokens.append(word)
+            continue
+        tokens.append(word)  # compound identifiers are never stopwords
+        tokens.extend(p for p in parts if p not in stopwords)
     return tokens
 
 

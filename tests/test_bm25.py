@@ -44,3 +44,14 @@ def test_term_in_half_the_documents_still_matches():
     # Okapi IDF is log((N - n + 0.5) / (n + 0.5)) = 0 when n = N / 2.
     index = BM25Index([make_doc("1", "alpha"), make_doc("2", "beta")])
     assert [d.id for d in index.search("alpha", k=2)] == ["1"]
+
+
+def test_stopwords_are_dropped_but_identifiers_are_kept():
+    assert tokenize("my wifi doesn't reach the bedroom") == ["wifi", "reach", "bedroom"]
+    assert tokenize("out-of-band") == ["out-of-band", "band"]
+    assert tokenize("the", stopwords=frozenset()) == ["the"]
+
+
+def test_query_sharing_only_stopwords_matches_nothing():
+    index = BM25Index([make_doc("1", "Enable the VPN on your phone.")])
+    assert index.search("my wifi is slow at the office", k=3) == []
