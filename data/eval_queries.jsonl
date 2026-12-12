@@ -1,0 +1,40 @@
+{"query": "RT-4410X power adapter part number", "category": "identifier", "relevant_ids": ["kb-002"]}
+{"query": "ERR_DHCP_EXHAUSTED", "category": "identifier", "relevant_ids": ["kb-006"]}
+{"query": "what does E1042 mean", "category": "identifier", "relevant_ids": ["kb-008"]}
+{"query": "E2201 NAS-8B", "category": "identifier", "relevant_ids": ["kb-009"]}
+{"query": "ERR_FW_SIG_INVALID when uploading firmware", "category": "identifier", "relevant_ids": ["kb-007"]}
+{"query": "E_TOKEN_EXPIRED", "category": "identifier", "relevant_ids": ["kb-011"]}
+{"query": "RATE_LIMITED 429", "category": "identifier", "relevant_ids": ["kb-010"]}
+{"query": "wan.mtu default value", "category": "identifier", "relevant_ids": ["kb-012"]}
+{"query": "qos.upstream_kbps", "category": "identifier", "relevant_ids": ["kb-013"]}
+{"query": "SW-24P PoE budget", "category": "identifier", "relevant_ids": ["kb-005"]}
+{"query": "MESH-220 maximum satellites", "category": "identifier", "relevant_ids": ["kb-003"]}
+{"query": "lan.dhcp.lease_hours", "category": "identifier", "relevant_ids": ["kb-006"]}
+{"query": "PSU-36W", "category": "identifier", "relevant_ids": ["kb-002"]}
+{"query": "nat add tcp", "category": "identifier", "relevant_ids": ["kb-014"]}
+{"query": "my wifi doesn't reach the upstairs bedroom", "category": "paraphrase", "relevant_ids": ["kb-016", "kb-003"]}
+{"query": "internet gets sluggish every night after dinner", "category": "paraphrase", "relevant_ids": ["kb-017", "kb-013"]}
+{"query": "I can't remember the login for the admin page", "category": "paraphrase", "relevant_ids": ["kb-018"]}
+{"query": "can I send it back if I don't like it", "category": "paraphrase", "relevant_ids": ["kb-029"]}
+{"query": "keep my kids off the internet after 9pm", "category": "paraphrase", "relevant_ids": ["kb-021"]}
+{"query": "access my home files safely from a hotel", "category": "paraphrase", "relevant_ids": ["kb-022"]}
+{"query": "my smart plug keeps dropping off the network", "category": "paraphrase", "relevant_ids": ["kb-023"]}
+{"query": "stop my ISP from seeing which sites I visit", "category": "paraphrase", "relevant_ids": ["kb-027"]}
+{"query": "what if a hard disk dies in the storage box", "category": "paraphrase", "relevant_ids": ["kb-009", "kb-004"]}
+{"query": "undo files deleted by mistake on the storage box", "category": "paraphrase", "relevant_ids": ["kb-026"]}
+{"query": "let visitors get online without seeing my computers", "category": "paraphrase", "relevant_ids": ["kb-015"]}
+{"query": "the light on the front is orange", "category": "paraphrase", "relevant_ids": ["kb-030"]}
+{"query": "save my settings before upgrading", "category": "paraphrase", "relevant_ids": ["kb-019"]}
+{"query": "too many nearby networks interfering", "category": "paraphrase", "relevant_ids": ["kb-024"]}
+{"query": "require a phone code to log in to the router", "category": "paraphrase", "relevant_ids": ["kb-025"]}
+{"query": "how long is the guarantee", "category": "paraphrase", "relevant_ids": ["kb-028"]}
+{"query": "router reboots on its own and is very warm", "category": "paraphrase", "relevant_ids": ["kb-031"]}
+{"query": "new phones can't get an address on my network", "category": "paraphrase", "relevant_ids": ["kb-006"]}
+{"query": "does the RT-4410 support the newest 6 GHz wifi", "category": "mixed", "relevant_ids": ["kb-001", "kb-002"]}
+{"query": "RT-4410X keeps restarting and overheating", "category": "mixed", "relevant_ids": ["kb-031"]}
+{"query": "NAS-8B RAID options for redundancy", "category": "mixed", "relevant_ids": ["kb-004"]}
+{"query": "API keeps saying too many requests, how long to wait", "category": "mixed", "relevant_ids": ["kb-010"]}
+{"query": "PPPoE pages stall but small sites load", "category": "mixed", "relevant_ids": ["kb-012"]}
+{"query": "WireGuard setup on phone", "category": "mixed", "relevant_ids": ["kb-022"]}
+{"query": "RMA for a faulty SW-24P", "category": "mixed", "relevant_ids": ["kb-028"]}
+{"query": "does IPv6 expose my devices to the internet", "category": "mixed", "relevant_ids": ["kb-032"]}
