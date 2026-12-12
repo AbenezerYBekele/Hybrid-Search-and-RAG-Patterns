@@ -60,3 +60,12 @@ def test_benchmark_runs_end_to_end(embeddings):
     # Exact identifiers are the case BM25 exists for; the lexical side must find them.
     bm25 = evaluate("bm25", lambda q: retriever.bm25_search(q, 5), queries, k=5)
     assert bm25.recall_by_category["identifier"] >= 0.9
+
+
+def test_evaluate_requires_queries():
+    with pytest.raises(ValueError):
+        evaluate("empty", lambda q: [], [], k=3)
+
+
+def test_format_results_empty():
+    assert format_results([]) == ""

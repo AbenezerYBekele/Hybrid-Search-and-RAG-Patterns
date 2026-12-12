@@ -28,6 +28,7 @@ examples = [
 [dependency-groups]
 dev = [
     "pytest>=8.0.0",
+    "pytest-cov>=7.1.0",
     "ruff>=0.8.0",
 ]
 
@@ -40,6 +41,16 @@ packages = ["src/hybrid_rag"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.coverage.run]
+source = ["hybrid_rag"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 95
 
 [tool.ruff]
 line-length = 100
