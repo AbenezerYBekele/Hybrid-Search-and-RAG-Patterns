@@ -23,3 +23,6 @@ results/
 .idea/
 .vscode/
 .DS_Store
+.coverage
+coverage.xml
+htmlcov/
