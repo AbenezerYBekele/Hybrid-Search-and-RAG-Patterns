@@ -93,3 +93,11 @@ def test_budget_rejects_long_prompts_before_calling_model():
 def test_budget_requires_positive_limit():
     with pytest.raises(ValueError):
         TokenBudget(0)
+
+
+def test_cache_len_counts_normalized_entries():
+    cache = NormalizedQueryCache()
+    cache.set("What is Python?", "a")
+    cache.set("what is python", "b")
+    assert len(cache) == 1
+    assert cache.get("WHAT IS PYTHON") == "b"

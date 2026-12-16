@@ -76,7 +76,7 @@ src/hybrid_rag/
 data/              Benchmark corpus and labelled queries (JSONL)
 scripts/           evaluate_retrieval.py
 examples/          Ten runnable walkthroughs, from chunking to RAG
-tests/             52 pytest tests; run offline with a deterministic stand-in embedding
+tests/             80 pytest tests, 100% coverage; offline, no API keys needed
 ```
 
 ## Design decisions
@@ -151,13 +151,30 @@ Groq retires models from time to time. To pick others, set
 
 ## Development
 
+The tests never call a real model: a deterministic hashing embedding
+(`tests/conftest.py`) stands in for sentence-transformers, LangChain's fake chat
+models stand in for Groq, and the factories in `models.py` are tested against fake
+modules. The suite runs in a few seconds and needs no keys or downloads.
+
+| Test file | Covers |
+|---|---|
+| `test_fusion.py` | RRF formula, weights, deduplication, tie-breaking, validation |
+| `test_bm25.py` | Identifier-aware tokenizer, stopwords, zero-IDF edge case |
+| `test_retriever.py` | Hybrid search, metadata kept on update, ID replacement |
+| `test_evaluation.py` | Recall@k, MRR, dataset consistency, end-to-end benchmark run |
+| `test_cost.py` | Routing, cost from reported usage, caching, token budgets |
+| `test_models.py` | Model list from env, per-request fallback, factory settings |
+| `test_examples.py` | Every example script compiles and has a `main()` |
+
 ```bash
-uv run pytest -q           # 52 tests, no network or API key needed
+uv run pytest -q                  # 80 tests, no network or API key needed
+uv run pytest --cov               # with line and branch coverage (CI fails below 95%)
+uv run pytest tests/test_fusion.py -v   # one file, verbose
 uv run ruff check .
 uv run ruff format --check .
 ```
 
-CI runs all three on Python 3.11 and 3.13 for every push to `main` and every pull request.
+CI runs the linter, the format check and the tests with coverage on Python 3.11 and 3.13 for every push to `main` and every pull request.
 
 ## Limitations and next steps
 

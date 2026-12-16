@@ -55,3 +55,7 @@ def test_stopwords_are_dropped_but_identifiers_are_kept():
 def test_query_sharing_only_stopwords_matches_nothing():
     index = BM25Index([make_doc("1", "Enable the VPN on your phone.")])
     assert index.search("my wifi is slow at the office", k=3) == []
+
+
+def test_len_counts_documents():
+    assert len(BM25Index([make_doc("1", "alpha"), make_doc("2", "beta")])) == 2
